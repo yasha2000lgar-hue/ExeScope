@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExeScope — что внутри EXE-файла</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect x="3" y="3" width="26" height="26" rx="7" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><path d="M10 12l5-4 5 4v8l-5 4-5-4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="16" r="2.2" fill="#fff"/></svg>
+        </div>
+        <div>
+          <h1>ExeScope</h1>
+          <p>Загляните внутрь EXE, DLL или SYS. Файл никуда не отправляется — всё считается прямо в браузере.</p>
+        </div>
+      </div>
+      <button id="newFileBtn" class="btn" hidden>Выбрать другой файл</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="dropzone" class="dropzone">
+      <div class="drop-icon" aria-hidden="true">📦</div>
+      <h2>Перетащите файл сюда или выберите его</h2>
+      <p class="muted">Подходят 32- и 64-битные файлы Windows: .exe, .dll, .sys, .ocx, .scr. Файл читается локально в вашем браузере.</p>
+      <label class="btn primary">
+        Выбрать файл
+        <input id="fileInput" type="file">
+      </label>
+      <p id="errorBox" class="error" hidden></p>
+    </section>
+
+    <section id="result" hidden>
+      <div id="fileBar" class="filebar"></div>
+      <div id="overview" class="stack"></div>
+      <nav id="tabs" class="tabs" aria-label="Разделы"></nav>
+      <div id="panel" class="panel"></div>
+    </section>
+  </main>
+
+  <footer>ExeScope · открытый исходный код · работает без сервера</footer>
+  <script src="app.js"></script>
+</body>
+</html>
